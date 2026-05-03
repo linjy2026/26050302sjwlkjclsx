@@ -59,6 +59,13 @@ class Module:
     def set_l2_regularization(self, weight_decay: float):
         self._l2_regularization = weight_decay
     
+    def zero_grad(self, set_to_none: bool = False):
+        for param in self.parameters():
+            if set_to_none:
+                param.grad = None
+            else:
+                param.grad = None
+    
     def forward(self, *inputs: Any) -> Any:
         raise NotImplementedError
     
